@@ -81,7 +81,11 @@ def verify(out):
                 rx = sum(len(s[2:])+2 for s in block if s.startswith("< "))
                 check((tx,rx)==(hw[i]["tx"],hw[i]["rx"]),f"Round {i+1} USB bytes {tx}/{rx}")
         times = [int(v.split(" ms=")[1].split()[0]) for v in lines if v.startswith("< OK loss=") and " ms=" in v]
-        events = [int(v.split(" fits=")[1]) for v in lines if " op=fit_end fits=" in v]
+        finished = [dict(field.split("=",1) for field in v.split()[2:])
+                    for v in lines if " op=fit_end " in v]
+        events = [int(event["fits"]) for event in finished]
+        if modern:
+            check(times==[int(e["ms"]) for e in finished],"FIT response matches device event times")
         check(len(hw)==m and all(c["client"]==0 and c["ms"]>0 for c in hw) and
               times==[c["ms"] for c in hw] and events==list(range(1,m+1)), f"F5  board FIT times (ms) {times}")
         allowed = (r"< (READY|OK restart|OK crc=[0-9a-f]{8}|OK chip=ESP32-S3 rev=\d+ idf=[\w.-]+ id=[\da-f]+ fw=[\d.]+ free=\d+ shape=64-16-10 params=1210 n=152 train=122 val=30 fits=\d+ setw=\d+ getw=\d+"
