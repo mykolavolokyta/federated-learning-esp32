@@ -17,12 +17,12 @@
 #include "fl_rng.h"
 
 #define BYTES (1210 * 4)
-#define N 152
+#define MAX_SAMPLES 512
 static float weights[FL_MAX_PARAMS], grads[FL_MAX_PARAMS], global[FL_MAX_PARAMS];
 static fl_model_t model;
 static fl_data_t data;
-static uint8_t samples[N][65];
-static uint16_t order[N];
+static uint8_t samples[MAX_SAMPLES][65];
+static uint16_t order[MAX_SAMPLES];
 static unsigned fits, uploads, downloads;
 static char line[1100];
 static uint8_t encoded[6457];
@@ -66,13 +66,14 @@ static void sample(void *ctx, uint32_t i, float *x, int *y)
     *y=samples[i][64];
 }
 
-static void split(void)
+static void split(uint32_t count)
 {
-    for(int i=0;i<N;i++) order[i]=i;
+    for(uint32_t i=0;i<count;i++) order[i]=i;
     uint32_t seed=fl_rng_seed(12345);
-    fl_rng_shuffle_u16(order,N,&seed);
-    data=(fl_data_t){.get_sample=sample,.n_train=N-N/5,.n_val=N/5,
-                     .train_idx=order,.val_idx=order+N-N/5};
+    fl_rng_shuffle_u16(order,count,&seed);
+    uint32_t train=count-count/5;
+    data=(fl_data_t){.get_sample=sample,.n_train=train,.n_val=count/5,
+                     .train_idx=order,.val_idx=order+train};
 }
 
 static bool load_data(void)
@@ -80,10 +81,12 @@ static bool load_data(void)
     const esp_partition_t *p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,0x40,"samples");
     uint32_t h[5];
     if(!p || esp_partition_read(p,0,h,sizeof(h)) || h[0]!=0x53444c46 ||
-       h[1]!=0x00400001 || (h[2]&65535)!=10 || h[3]!=N ||
-       esp_partition_read(p,20,samples,sizeof(samples)) || crc(samples,sizeof(samples))!=h[4]) return false;
-    for(int i=0;i<N;i++) if(samples[i][64]>=10) return false;
-    split();
+       h[1]!=0x00400001 || (h[2]&65535)!=10 || h[3]<5 || h[3]>MAX_SAMPLES) return false;
+    const size_t bytes=h[3]*sizeof(samples[0]);
+    if(sizeof(h)+bytes>p->size || esp_partition_read(p,sizeof(h),samples,bytes) ||
+       crc(samples,bytes)!=h[4]) return false;
+    for(uint32_t i=0;i<h[3];i++) if(samples[i][64]>=10) return false;
+    split(h[3]);
     return true;
 }
 
@@ -101,7 +104,7 @@ static void receive(unsigned expected)
     for(int i=0;i<1210;i++) if(!isfinite(grads[i])){ reply("ERR weights"); return; }
     memcpy(weights,grads,BYTES);
     memcpy(global,weights,BYTES);
-    split();
+    split(data.n_train+data.n_val);
     uploads++;
     reply("EV t=%lld op=setw bytes=%d crc=%08x",ms(),BYTES,expected);
     reply("OK crc=%08x",expected);
@@ -120,7 +123,7 @@ static void dispatch(void)
         esp_efuse_mac_get_default(mac);
         esp_chip_info_t chip;
         esp_chip_info(&chip);
-        reply("OK chip=ESP32-S3 rev=%u idf=%s id=%02x%02x%02x fw=0.4 free=%u shape=64-16-10 params=1210 n=%u train=%u val=%u fits=%u setw=%u getw=%u rx_weights=%u tx_weights=%u",
+        reply("OK chip=ESP32-S3 rev=%u idf=%s id=%02x%02x%02x fw=0.5 free=%u shape=64-16-10 params=1210 n=%u train=%u val=%u fits=%u setw=%u getw=%u rx_weights=%u tx_weights=%u",
               (unsigned)chip.revision,esp_get_idf_version(),mac[3],mac[4],mac[5],
               (unsigned)esp_get_free_heap_size(),(unsigned)(data.n_train+data.n_val),
               (unsigned)data.n_train,(unsigned)data.n_val,fits,uploads,downloads,uploads*BYTES,downloads*BYTES);

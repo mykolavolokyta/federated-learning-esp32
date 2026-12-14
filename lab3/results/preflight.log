@@ -1,0 +1,8 @@
+1797282319697396900 > INFO
+1797282319700459500 < OK chip=ESP32-S3 rev=2 idf=v5.5.2 id=d326fc fw=0.4 free=331432 shape=64-16-10 params=1210 n=152 train=122 val=30 fits=0 setw=0 getw=0 rx_weights=0 tx_weights=0
+1797282319700459500 > CRC
+1797282319701448900 < OK crc=f8692cac
+1797282616378895900 > INFO
+1797282616382481600 < OK chip=ESP32-S3 rev=2 idf=v5.5.2 id=d326fc fw=0.5 free=307312 shape=64-16-10 params=1210 n=152 train=122 val=30 fits=0 setw=0 getw=0 rx_weights=0 tx_weights=0
+1797282616382481600 > CRC
+1797282616383487100 < OK crc=f8692cac

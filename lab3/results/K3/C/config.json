@@ -1,0 +1,20 @@
+{
+  "config": "K3",
+  "mode": "C",
+  "backend": "sim",
+  "initial_crc": "f8692cac",
+  "test_sha256": "b1aa81e202c49cc3952996ec9a26a62dcedf7c3347fc7ed65bd2a9351ebac232",
+  "counts": [
+    122,
+    359,
+    362,
+    309
+  ],
+  "train": 1152,
+  "seed": 1,
+  "lr": 0.3,
+  "batch": 16,
+  "epochs": 30,
+  "epochs_per_step": 1,
+  "fit_seed": "1 + epoch_index"
+}
