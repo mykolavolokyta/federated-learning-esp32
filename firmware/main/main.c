@@ -120,14 +120,14 @@ static void dispatch(void)
         esp_efuse_mac_get_default(mac);
         esp_chip_info_t chip;
         esp_chip_info(&chip);
-        reply("OK chip=ESP32-S3 rev=%u idf=%s id=%02x%02x%02x fw=0.3 free=%u shape=64-16-10 params=1210 n=%u train=%u val=%u fits=%u setw=%u getw=%u",
+        reply("OK chip=ESP32-S3 rev=%u idf=%s id=%02x%02x%02x fw=0.4 free=%u shape=64-16-10 params=1210 n=%u train=%u val=%u fits=%u setw=%u getw=%u rx_weights=%u tx_weights=%u",
               (unsigned)chip.revision,esp_get_idf_version(),mac[3],mac[4],mac[5],
               (unsigned)esp_get_free_heap_size(),(unsigned)(data.n_train+data.n_val),
-              (unsigned)data.n_train,(unsigned)data.n_val,fits,uploads,downloads);
+              (unsigned)data.n_train,(unsigned)data.n_val,fits,uploads,downloads,uploads*BYTES,downloads*BYTES);
     } else if(!strcasecmp(line,"heap")){
-        reply("OK free=%u min=%u stack=%u",(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+        reply("OK free=%u min=%u stack=%u stack_size=%u",(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
               (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL),
-              (unsigned)uxTaskGetStackHighWaterMark(NULL));
+              (unsigned)uxTaskGetStackHighWaterMark(NULL),(unsigned)CONFIG_ESP_MAIN_TASK_STACK_SIZE);
     } else if(!strcasecmp(line,"restart")){
         reply("OK restart");
         vTaskDelay(pdMS_TO_TICKS(150));
@@ -144,8 +144,10 @@ static void dispatch(void)
         downloads++;
         reply("OK crc=%08x",crc(weights,BYTES));
     } else if(!strcmp(line,"EVAL")){
+        long long start=esp_timer_get_time();
         fl_result_t ev=fl_eval(&model,&data,1);
-        reply("OK loss=%.6f acc=%.6f",ev.loss,ev.acc);
+        long long elapsed=esp_timer_get_time()-start;
+        reply("OK loss=%.6f acc=%.6f eval_us=%lld",ev.loss,ev.acc,elapsed);
     } else if(sscanf(line,"FIT %4d %f %c",&epochs,&lr,&extra)==2){
         if(epochs<1 || epochs>20 || !(lr>0 && lr<=1)){ reply("ERR arguments"); return; }
         reply("EV t=%lld op=fit_begin epochs=%d lr=%.5f",ms(),epochs,lr);
