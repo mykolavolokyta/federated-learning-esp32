@@ -29,6 +29,8 @@ output = "virtual"
 port = "COM5"
 device = "d326fc"
 clip = 5.0
+fail-client = -1
+fail-round = -1
 
 [tool.flwr.federations]
 default = "local"

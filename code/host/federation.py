@@ -3,7 +3,7 @@ import time
 import shutil
 from pathlib import Path
 import numpy as np
-from flwr.app import ArrayRecord, ConfigRecord, MetricRecord, Message, RecordDict
+from flwr.app import ArrayRecord, ConfigRecord, MetricRecord, Message, RecordDict, Error
 from flwr.clientapp import ClientApp
 from flwr.serverapp import ServerApp
 from flwr.serverapp.strategy import FedAvg
@@ -51,6 +51,8 @@ def train(msg, context):
     i = int(context.node_config["partition-id"])
     p = msg.content["arrays"].to_numpy_ndarrays()
     hw = i == 0 and cfg["hardware"]
+    if not hw and i == cfg["fail-client"] and cfg["server-round"] == cfg["fail-round"]:
+        return Message(error=Error(code=1,reason="Controlled client failure"),reply_to=msg)
     tx = rx = 0
     if hw:
         b = Board(cfg["port"], folder(cfg)/"usb.log")
@@ -76,7 +78,8 @@ def train(msg, context):
     metrics = MetricRecord({"num-examples":n, "client":i, "serial":int(hw),
         "loss":float(fit["loss"]), "acc":float(fit["acc"]), "ms":float(ms),
         "val-loss":float(val["loss"]), "val-acc":float(val["acc"]),
-        "delta":float(delta_norm(new,p)), "raw":raw,"tx":tx,"rx":rx})
+        "delta":float(delta_norm(new,p)), "raw":raw,"tx":tx,"rx":rx,
+        "eval-us":int(val.get("eval_us",0))})
     return Message(content=RecordDict({"arrays":ArrayRecord(new),"metrics":metrics}),reply_to=msg)
 
 class LoggedAvg(FedAvg):
@@ -87,18 +90,25 @@ class LoggedAvg(FedAvg):
 
     def aggregate_train(self,server_round,replies):
         replies = list(replies)
-        if any(m.has_error() for m in replies) or len(replies)!=self.count:
-            for m in replies:
-                if m.has_error():
-                    print(m.error,flush=True)
-            raise RuntimeError("Incomplete round; no substitution")
+        errors = [m for m in replies if m.has_error()]
+        timeouts = self.count-len(replies)
+        replies = [m for m in replies if not m.has_error()]
         replies.sort(key=lambda m:m.content["metrics"]["client"])
         self.rows = [dict(m.content["metrics"]) for m in replies]
-        if [r["client"] for r in self.rows]!=list(range(self.count)):
+        ids = {r["client"] for r in self.rows}
+        expected = set(range(self.count))
+        if len(ids)!=len(self.rows) or not ids<=expected or timeouts<0:
             raise RuntimeError("Invalid client set")
+        if ids != expected:
+            append(self.out/"failures.jsonl",dict(round=server_round,missing=sorted(expected-ids),
+                   timeouts=timeouts,errors=[str(m.error) for m in errors]))
+        if self.hardware and not any(r["client"]==0 and r["serial"] for r in self.rows):
+            raise RuntimeError("ESP32 unavailable; refusing to substitute a virtual client")
+        if len(ids)<2:
+            raise RuntimeError("Insufficient participants for FedAvg")
         for row in self.rows:
             append(self.out/"clients.jsonl",dict(round=server_round,**row))
-        result = super().aggregate_train(server_round,replies)
+        result = super().aggregate_train(server_round,replies+errors)
         # Independently verify the library's weighted aggregation.
         parts = [m.content["arrays"].to_numpy_ndarrays() for m in replies]
         for got, values in zip(result[0].to_numpy_ndarrays(),zip(*parts)):
@@ -121,6 +131,7 @@ def main(grid,context):
     avg = LoggedAvg(min_available_nodes=count,min_train_nodes=count,
                     fraction_evaluate=0.0,weighted_by_key="num-examples")
     avg.out,avg.count = out,count
+    avg.hardware = cfg["hardware"]
     test = read("test")
     def evaluate(r,arrays):
         p = arrays.to_numpy_ndarrays()
@@ -130,7 +141,7 @@ def main(grid,context):
                    delta=float(delta_norm(p,avg.old)) if r else 0,
                    ms=(time.perf_counter()-avg.start_time)*1000 if r else 0,
                    tx=sum(v["tx"] for v in rows),rx=sum(v["rx"] for v in rows),
-                   model_bytes=2*len(pack(p))*len(rows))
+                   participants=len(rows),model_bytes=2*len(pack(p))*len(rows))
         append(out/"rounds.jsonl",row)
         (out/f"global-{r}.bin").write_bytes(pack(p))
         return MetricRecord({"accuracy":float(acc),"loss":float(loss)})

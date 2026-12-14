@@ -6,8 +6,8 @@ import tempfile
 import re
 from pathlib import Path
 
-if len(sys.argv)!=3 or sys.argv[1] not in ("virtual","mixed") or not re.fullmatch("[a-z0-9_-]+",sys.argv[2]):
-    raise SystemExit("python run5.py virtual|mixed run_name")
+if len(sys.argv)!=3 or sys.argv[1] not in ("virtual","mixed","failure") or not re.fullmatch("[a-z0-9_-]+",sys.argv[2]):
+    raise SystemExit("python run5.py virtual|mixed|failure run_name")
 mode,name = sys.argv[1:]
 base = Path(__file__).resolve().parent
 if (base/"results"/name).exists():
@@ -35,6 +35,8 @@ maker.make("flower-simulation=flwr.simulation.run_simulation:run_simulation_from
         args = [str(Path(tmp)/"flwr.exe"),"run",".","--run-config",
                 f'output="{name}" hardware={str(mode=="mixed").lower()}']
         log = base/"results"/(name+".log")
+        if mode=="failure":
+            args[-1] += " fail-client=1 fail-round=2"
         with log.open("wb") as f:
             result = subprocess.run(args,env=env,cwd=app,stdout=f,stderr=subprocess.STDOUT,timeout=240)
         print(log.read_text(encoding="utf8",errors="replace")[-650:])
