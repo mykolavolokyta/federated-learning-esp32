@@ -103,7 +103,7 @@ static void receive(unsigned expected)
     memcpy(global,weights,BYTES);
     split();
     uploads++;
-    reply("EV t=%lld op=setw",ms());
+    reply("EV t=%lld op=setw bytes=%d crc=%08x",ms(),BYTES,expected);
     reply("OK crc=%08x",expected);
 }
 
@@ -142,11 +142,13 @@ static void dispatch(void)
         }
         for(size_t off=0;off<len;off+=1024) reply("W %.1024s",(char*)encoded+off);
         downloads++;
+        reply("EV t=%lld op=getw bytes=%d crc=%08x",ms(),BYTES,crc(weights,BYTES));
         reply("OK crc=%08x",crc(weights,BYTES));
     } else if(!strcmp(line,"EVAL")){
         long long start=esp_timer_get_time();
         fl_result_t ev=fl_eval(&model,&data,1);
         long long elapsed=esp_timer_get_time()-start;
+        reply("EV t=%lld op=eval n=%u eval_us=%lld acc=%.6f",ms(),(unsigned)data.n_val,elapsed,ev.acc);
         reply("OK loss=%.6f acc=%.6f eval_us=%lld",ev.loss,ev.acc,elapsed);
     } else if(sscanf(line,"FIT %4d %f %c",&epochs,&lr,&extra)==2){
         if(epochs<1 || epochs>20 || !(lr>0 && lr<=1)){ reply("ERR arguments"); return; }
@@ -155,7 +157,7 @@ static void dispatch(void)
         fl_result_t tr=fl_train(&model,&data,epochs,lr,16,1);
         long long elapsed=ms()-start;
         fits++;
-        reply("EV t=%lld op=fit_end fits=%u",ms(),fits);
+        reply("EV t=%lld op=fit_end ms=%lld fits=%u",ms(),elapsed,fits);
         reply("OK loss=%.6f acc=%.6f ms=%lld delta=%.6f",tr.loss,tr.acc,elapsed,fl_model_delta_norm(&model,global));
     } else reply("ERR unknown");
 }
