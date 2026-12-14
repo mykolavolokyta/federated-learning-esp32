@@ -1,0 +1,46 @@
+# Generated files
+/firmware/build/
+/firmware/sdkconfig*
+!/firmware/sdkconfig.defaults
+/code/device/example
+/code/device/selftest_bin
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.env
+~$*
+~WRL*.tmp
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Local instructions, duplicate handouts and study material
+/LR1-FL-metodychka.*
+/START.md
+/code/README.md
+/code/host/README.md
+/code/device/README.md
+/code/host/video_results.py
+/docs/video-script.md
+/docs/lab1-defense.*
+/docs/lab1-report.md
+/docs/figures/
+*.mp4
+*.mkv
+*.mov
+
+# Keep the four verified experiments, dependencies and device measurements
+/results/*
+!/results/esp04/
+!/results/esp04.log
+!/results/esp04_repeat/
+!/results/esp04_repeat.log
+!/results/sim04/
+!/results/sim04.log
+!/results/loss04/
+!/results/loss04.log
+!/results/diagnostics04.txt
+!/results/versions.txt
