@@ -1,0 +1,7 @@
+.state/
+*.fab
+results/try*/
+results/*/continue
+results/*/[0-3].log
+results/*/link.log
+results/*/run.log

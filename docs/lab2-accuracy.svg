@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+<title>Точність на test.bin за раундами</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#1b3446">
+<text x="28" y="34" text-anchor="start">Точність на 359 тестових зображеннях, %</text>
+<path d="M80 462 L950 462" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="468" text-anchor="end">0</text>
+<path d="M80 422 L950 422" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="428" text-anchor="end">10</text>
+<path d="M80 382 L950 382" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="388" text-anchor="end">20</text>
+<path d="M80 342 L950 342" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="348" text-anchor="end">30</text>
+<path d="M80 302 L950 302" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="308" text-anchor="end">40</text>
+<path d="M80 262 L950 262" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="268" text-anchor="end">50</text>
+<path d="M80 222 L950 222" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="228" text-anchor="end">60</text>
+<path d="M80 182 L950 182" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="188" text-anchor="end">70</text>
+<path d="M80 142 L950 142" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="148" text-anchor="end">80</text>
+<path d="M80 102 L950 102" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="108" text-anchor="end">90</text>
+<path d="M80 62 L950 62" stroke="#d9e3e7" stroke-width="1.5"/>
+<text x="65" y="68" text-anchor="end">100</text>
+<text x="80" y="490" text-anchor="middle">0</text>
+<text x="167" y="490" text-anchor="middle">1</text>
+<text x="254" y="490" text-anchor="middle">2</text>
+<text x="341" y="490" text-anchor="middle">3</text>
+<text x="428" y="490" text-anchor="middle">4</text>
+<text x="515" y="490" text-anchor="middle">5</text>
+<text x="602" y="490" text-anchor="middle">6</text>
+<text x="689" y="490" text-anchor="middle">7</text>
+<text x="776" y="490" text-anchor="middle">8</text>
+<text x="863" y="490" text-anchor="middle">9</text>
+<text x="950" y="490" text-anchor="middle">10</text>
+<path d="M341 62 L341 462" stroke="#526c79" stroke-width="1.5"/>
+<text x="349" y="264" text-anchor="start">Від’єднання після раунду 3</text>
+<polyline points="80,440.83 167,329.41 254,301.55 341,281.50 428,281.50 515,274.81 602,270.36 689,267.01 776,263.67 863,262.56 950,259.21" stroke="#285799" stroke-width="4" fill="none" />
+<circle cx="80" cy="440.83" r="6" fill="#285799"/>
+<circle cx="167" cy="329.41" r="6" fill="#285799"/>
+<circle cx="254" cy="301.55" r="6" fill="#285799"/>
+<circle cx="341" cy="281.50" r="6" fill="#285799"/>
+<circle cx="428" cy="281.50" r="6" fill="#285799"/>
+<circle cx="515" cy="274.81" r="6" fill="#285799"/>
+<circle cx="602" cy="270.36" r="6" fill="#285799"/>
+<circle cx="689" cy="267.01" r="6" fill="#285799"/>
+<circle cx="776" cy="263.67" r="6" fill="#285799"/>
+<circle cx="863" cy="262.56" r="6" fill="#285799"/>
+<circle cx="950" cy="259.21" r="6" fill="#285799"/>
+<path d="M75 538 h45" stroke="#285799" stroke-width="5" />
+<text x="130" y="544" text-anchor="start">А. Лише ESP32</text>
+<polyline points="80,440.83 167,176.76 254,114.37 341,105.45 428,98.77 515,94.31 602,90.97 689,90.97 776,89.86 863,85.40 950,84.28" stroke="#007762" stroke-width="4" fill="none" />
+<circle cx="80" cy="440.83" r="6" fill="#007762"/>
+<circle cx="167" cy="176.76" r="6" fill="#007762"/>
+<circle cx="254" cy="114.37" r="6" fill="#007762"/>
+<circle cx="341" cy="105.45" r="6" fill="#007762"/>
+<circle cx="428" cy="98.77" r="6" fill="#007762"/>
+<circle cx="515" cy="94.31" r="6" fill="#007762"/>
+<circle cx="602" cy="90.97" r="6" fill="#007762"/>
+<circle cx="689" cy="90.97" r="6" fill="#007762"/>
+<circle cx="776" cy="89.86" r="6" fill="#007762"/>
+<circle cx="863" cy="85.40" r="6" fill="#007762"/>
+<circle cx="950" cy="84.28" r="6" fill="#007762"/>
+<path d="M354 538 h45" stroke="#007762" stroke-width="5" />
+<text x="409" y="544" text-anchor="start">Б. Чотири вузли</text>
+<polyline points="80,440.83 167,176.76 254,114.37 341,105.45 428,98.77 515,93.20 602,93.20 689,92.08 776,88.74 863,88.74 950,87.63" stroke="#bc4317" stroke-width="4" fill="none" stroke-dasharray="10 6"/>
+<circle cx="80" cy="440.83" r="4" fill="#bc4317"/>
+<circle cx="167" cy="176.76" r="4" fill="#bc4317"/>
+<circle cx="254" cy="114.37" r="4" fill="#bc4317"/>
+<circle cx="341" cy="105.45" r="4" fill="#bc4317"/>
+<circle cx="428" cy="98.77" r="4" fill="#bc4317"/>
+<circle cx="515" cy="93.20" r="4" fill="#bc4317"/>
+<circle cx="602" cy="93.20" r="4" fill="#bc4317"/>
+<circle cx="689" cy="92.08" r="4" fill="#bc4317"/>
+<circle cx="776" cy="88.74" r="4" fill="#bc4317"/>
+<circle cx="863" cy="88.74" r="4" fill="#bc4317"/>
+<circle cx="950" cy="87.63" r="4" fill="#bc4317"/>
+<path d="M633 538 h45" stroke="#bc4317" stroke-width="5" stroke-dasharray="10 6"/>
+<text x="688" y="544" text-anchor="start">Г. Втрата плати</text>
+<text x="952" y="517" text-anchor="end">Раунд</text>
+</g></svg>
