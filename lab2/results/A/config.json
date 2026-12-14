@@ -1,0 +1,10 @@
+{
+  "num-server-rounds": 10,
+  "min-nodes": 1,
+  "local-epochs": 3,
+  "lr": 0.3,
+  "batch-size": 16,
+  "seed": 1,
+  "output": "A",
+  "pause-after": 0
+}

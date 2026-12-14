@@ -1,0 +1,24 @@
+﻿data_0 9900 152 [10, 68, 0, 3, 5, 0, 1, 21, 0, 44]
+data_1 29140 448 [23, 7, 70, 75, 10, 95, 46, 55, 67, 0]
+data_2 29400 452 [91, 62, 71, 1, 10, 40, 96, 48, 0, 33]
+data_3 25110 386 [18, 9, 1, 67, 120, 11, 2, 19, 72, 67]
+test 23355 359 [36, 36, 35, 37, 36, 36, 36, 36, 35, 36]
+ServerApp search (serial|port|backend), whole words: []
+Local EVAL {'loss': '0.106976', 'acc': '0.966667', 'eval_us': '4286'}
+A global 0.5069637883008357 2/5/8 [0.0, 0.0, 0.0]
+Model bytes, training rounds 96800
+USB bytes, training rounds 135171
+Node 0 mean ms 90.6
+Local EVAL {'loss': '0.221562', 'acc': '0.966667', 'eval_us': '4296'}
+B global 0.9442896935933147 2/5/8 [0.9714285714285714, 0.9722222222222222, 0.8]
+Model bytes, training rounds 387200
+USB bytes, training rounds 135227
+Node 0 mean ms 100.8
+C global 0.9442896935933147 2/5/8 [0.9714285714285714, 0.9722222222222222, 0.8]
+Model bytes, training rounds 387200
+USB bytes, training rounds 0
+Node 0 mean ms 3.0950199929066002
+D global 0.935933147632312 2/5/8 [0.9714285714285714, 0.9722222222222222, 0.8]
+Model bytes, training rounds 353320
+USB bytes, training rounds 40571
+Node 0 mean ms 95.0
