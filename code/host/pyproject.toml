@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lr1-fed"
+version = "1.0.0"
+description = "ESP32-S3 federated digit recognition"
+license = "MIT"
+dependencies = ["flwr[simulation]==1.22.0", "ray==2.31.0", "numpy==2.2.6", "pyserial==3.5"]
+
+[tool.setuptools]
+py-modules = ["federation","fl_data","fl_model_ref","board"]
+
+[tool.flwr.app]
+publisher = "lr1"
+
+[tool.flwr.app.components]
+serverapp = "federation:server"
+clientapp = "federation:client"
+
+[tool.flwr.app.config]
+rounds = 5
+epochs = 3
+lr = 0.3
+seed = 1
+hardware = false
+output = "virtual"
+port = "COM5"
+device = "d326fc"
+clip = 5.0
+
+[tool.flwr.federations]
+default = "local"
+
+[tool.flwr.federations.local]
+options.num-supernodes = 4
+options.backend.init-args.num-cpus = 2
+options.backend.init-args.include-dashboard = false
+options.backend.client-resources.num-cpus = 1
+options.backend.client-resources.num-gpus = 0.0
