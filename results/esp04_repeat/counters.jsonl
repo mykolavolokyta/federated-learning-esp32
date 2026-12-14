@@ -1,0 +1,2 @@
+{"chip": "ESP32-S3", "rev": "2", "idf": "v5.5.2", "id": "d326fc", "fw": "0.4", "free": "331432", "shape": "64-16-10", "params": "1210", "n": "152", "train": "122", "val": "30", "fits": "0", "setw": "0", "getw": "0", "rx_weights": "0", "tx_weights": "0"}
+{"chip": "ESP32-S3", "rev": "2", "idf": "v5.5.2", "id": "d326fc", "fw": "0.4", "free": "331200", "shape": "64-16-10", "params": "1210", "n": "152", "train": "122", "val": "30", "fits": "5", "setw": "5", "getw": "5", "rx_weights": "24200", "tx_weights": "24200"}

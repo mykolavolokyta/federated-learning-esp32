@@ -1,0 +1,20 @@
+﻿[OK] Complete logs
+[OK] F1  participants per round [4, 4, 4, 4, 4]
+[OK] Weight bytes 193600, USB tx/rx 32510/35019
+[OK] F2  train sizes [122, 359, 362, 309], distinct accuracies [4, 4, 4, 4, 4]
+[OK] F3  max client norm minus server norm [1.515327, 1.214639, 0.912845, 0.757963, 0.716122]
+[OK] F4  global accuracy 5.29% -> 69.08% -> 91.92%
+[OK] Retested 6 saved models on 359 test samples
+Class skew, TV vs pooled train: [0.5745 0.314  0.3162 0.4289] mean 0.4084
+[OK] Board events 25/25 in order
+[OK] Validation times (us) [4293, 4293, 4291, 4282, 4288]
+[OK] Board weight bytes RX=24200 TX=24200
+[OK] Round 1 USB bytes 6502/6997
+[OK] Round 2 USB bytes 6502/7003
+[OK] Round 3 USB bytes 6502/7005
+[OK] Round 4 USB bytes 6502/7007
+[OK] Round 5 USB bytes 6502/7007
+[OK] FIT response matches device event times
+[OK] F5  board FIT times (ms) [86, 96, 104, 104, 103]
+[OK] F6  only protocol responses, events and 5 CRC-checked weight uploads
+[OK] Counters FIT/SETW/GETW 0 -> 5, 24200 weight bytes each way

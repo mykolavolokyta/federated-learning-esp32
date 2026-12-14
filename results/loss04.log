@@ -1,0 +1,137 @@
+Loading project configuration... 
+Success
+[93mWARNING [0m:   Ray support on Windows is experimental and may not work as expected. On Windows, Flower Simulations run best in WSL2: https://learn.microsoft.com/en-us/windows/wsl/about
+[93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      Starting LoggedAvg strategy:
+[92mINFO [0m:      	├── Number of rounds: 5
+[92mINFO [0m:      	├── ArrayRecord (0.01 MB)
+[92mINFO [0m:      	├── ConfigRecord (train): {'rounds': 5, 'epochs': 3, 'lr': 0.3, 'seed': 1, 'hardware': False, 'output': loss04, 'port': COM5, 'device': d326fc, 'clip': 5.0, 'fail-client': 1, 'fail-round': 2}
+[92mINFO [0m:      	├── ConfigRecord (evaluate): (empty!)
+[92mINFO [0m:      	├──> Sampling:
+[92mINFO [0m:      	│	├──Fraction: train (1.00) | evaluate ( 0.00)
+[92mINFO [0m:      	│	├──Minimum nodes: train (4) | evaluate (0)
+[92mINFO [0m:      	│	└──Minimum available nodes: 4
+[92mINFO [0m:      	└──> Keys in records:
+[92mINFO [0m:      		├── Weighted by: 'num-examples'
+[92mINFO [0m:      		├── ArrayRecord key: 'arrays'
+[92mINFO [0m:      		└── ConfigRecord key: 'config'
+[92mINFO [0m:      
+[92mINFO [0m:      Initial global evaluation results: {'accuracy': 0.052924791086350974, 'loss': 2.426990032196045}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1/5]
+[92mINFO [0m:      configure_train: Sampled 4 nodes (out of 4)
+[92mINFO [0m:      aggregate_train: Received 4 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'client': 1.7447916666666665, 'serial': 0.0, 'loss': 0.508598442396356, 'acc': 0.876736111111111, 'ms': 6.653343307435636, 'val-loss': 0.5671244439565474, 'val-acc': 0.8218458973316183, 'delta': 4.568231201137977, 'raw': 4.727492585140443, 'tx': 0.0, 'rx': 0.0, 'eval-us': 0.0}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.6908077994428969, 'loss': 1.1681945323944092}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2/5]
+[92mINFO [0m:      configure_train: Sampled 4 nodes (out of 4)
+[92mINFO [0m:      aggregate_train: Received 3 results and 1 failures
+[92mINFO [0m:      	> Received error in reply from node 13834065827488338867: Controlled client failure
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'client': 2.081967213114754, 'serial': 0.0, 'loss': 0.2527491261649402, 'acc': 0.9445145018915511, 'ms': 7.3927557335909295, 'val-loss': 0.34209618630054467, 'val-acc': 0.9036449888908906, 'delta': 2.852335880793533, 'raw': 2.852335880793533, 'tx': 0.0, 'rx': 0.0, 'eval-us': 0.0}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.7047353760445683, 'loss': 0.9348564743995667}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3/5]
+[92mINFO [0m:      configure_train: Sampled 4 nodes (out of 4)
+[92mINFO [0m:      aggregate_train: Received 4 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'client': 1.7447916666666665, 'serial': 0.0, 'loss': 0.16778192195730907, 'acc': 0.9609374999999999, 'ms': 8.042790877349642, 'val-loss': 0.26845418131496346, 'val-acc': 0.9021849491886945, 'delta': 2.119833504311484, 'raw': 2.119833504311484, 'tx': 0.0, 'rx': 0.0, 'eval-us': 0.0}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.8941504178272981, 'loss': 0.38764652609825134}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4/5]
+[92mINFO [0m:      configure_train: Sampled 4 nodes (out of 4)
+[92mINFO [0m:      aggregate_train: Received 4 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'client': 1.7447916666666665, 'serial': 0.0, 'loss': 0.12352705164812505, 'acc': 0.9704861111111112, 'ms': 7.93827291858583, 'val-loss': 0.20452181921185303, 'val-acc': 0.9266860097091838, 'delta': 1.529391366610555, 'raw': 1.529391366610555, 'tx': 0.0, 'rx': 0.0, 'eval-us': 0.0}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.9080779944289693, 'loss': 0.3006071150302887}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5/5]
+[92mINFO [0m:      configure_train: Sampled 4 nodes (out of 4)
+[92mINFO [0m:      aggregate_train: Received 4 results and 0 failures
+[92mINFO [0m:      	└──> Aggregated MetricRecord: {'client': 1.7447916666666665, 'serial': 0.0, 'loss': 0.09946876377539916, 'acc': 0.9800347222222222, 'ms': 7.596650703766904, 'val-loss': 0.1480194861974774, 'val-acc': 0.9546159523043886, 'delta': 1.2531426022635708, 'raw': 1.2531426022635708, 'tx': 0.0, 'rx': 0.0, 'eval-us': 0.0}
+[92mINFO [0m:      Global evaluation
+[92mINFO [0m:      	└──> MetricRecord: {'accuracy': 0.9303621169916435, 'loss': 0.2555088996887207}
+[92mINFO [0m:      
+[92mINFO [0m:      Strategy execution finished in 5.81s
+[92mINFO [0m:      
+[92mINFO [0m:      Final results:
+[92mINFO [0m:      
+[92mINFO [0m:      	Global Arrays:
+[92mINFO [0m:      		ArrayRecord (0.005 MB)
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Train Metrics:
+[92mINFO [0m:      	{ 1: { 'acc': '8.7674e-01',
+[92mINFO [0m:      	       'client': '1.7448e+00',
+[92mINFO [0m:      	       'delta': '4.5682e+00',
+[92mINFO [0m:      	       'eval-us': '0.0000e+00',
+[92mINFO [0m:      	       'loss': '5.0860e-01',
+[92mINFO [0m:      	       'ms': '6.6533e+00',
+[92mINFO [0m:      	       'raw': '4.7275e+00',
+[92mINFO [0m:      	       'rx': '0.0000e+00',
+[92mINFO [0m:      	       'serial': '0.0000e+00',
+[92mINFO [0m:      	       'tx': '0.0000e+00',
+[92mINFO [0m:      	       'val-acc': '8.2185e-01',
+[92mINFO [0m:      	       'val-loss': '5.6712e-01'},
+[92mINFO [0m:      	  2: { 'acc': '9.4451e-01',
+[92mINFO [0m:      	       'client': '2.0820e+00',
+[92mINFO [0m:      	       'delta': '2.8523e+00',
+[92mINFO [0m:      	       'eval-us': '0.0000e+00',
+[92mINFO [0m:      	       'loss': '2.5275e-01',
+[92mINFO [0m:      	       'ms': '7.3928e+00',
+[92mINFO [0m:      	       'raw': '2.8523e+00',
+[92mINFO [0m:      	       'rx': '0.0000e+00',
+[92mINFO [0m:      	       'serial': '0.0000e+00',
+[92mINFO [0m:      	       'tx': '0.0000e+00',
+[92mINFO [0m:      	       'val-acc': '9.0364e-01',
+[92mINFO [0m:      	       'val-loss': '3.4210e-01'},
+[92mINFO [0m:      	  3: { 'acc': '9.6094e-01',
+[92mINFO [0m:      	       'client': '1.7448e+00',
+[92mINFO [0m:      	       'delta': '2.1198e+00',
+[92mINFO [0m:      	       'eval-us': '0.0000e+00',
+[92mINFO [0m:      	       'loss': '1.6778e-01',
+[92mINFO [0m:      	       'ms': '8.0428e+00',
+[92mINFO [0m:      	       'raw': '2.1198e+00',
+[92mINFO [0m:      	       'rx': '0.0000e+00',
+[92mINFO [0m:      	       'serial': '0.0000e+00',
+[92mINFO [0m:      	       'tx': '0.0000e+00',
+[92mINFO [0m:      	       'val-acc': '9.0218e-01',
+[92mINFO [0m:      	       'val-loss': '2.6845e-01'},
+[92mINFO [0m:      	  4: { 'acc': '9.7049e-01',
+[92mINFO [0m:      	       'client': '1.7448e+00',
+[92mINFO [0m:      	       'delta': '1.5294e+00',
+[92mINFO [0m:      	       'eval-us': '0.0000e+00',
+[92mINFO [0m:      	       'loss': '1.2353e-01',
+[92mINFO [0m:      	       'ms': '7.9383e+00',
+[92mINFO [0m:      	       'raw': '1.5294e+00',
+[92mINFO [0m:      	       'rx': '0.0000e+00',
+[92mINFO [0m:      	       'serial': '0.0000e+00',
+[92mINFO [0m:      	       'tx': '0.0000e+00',
+[92mINFO [0m:      	       'val-acc': '9.2669e-01',
+[92mINFO [0m:      	       'val-loss': '2.0452e-01'},
+[92mINFO [0m:      	  5: { 'acc': '9.8003e-01',
+[92mINFO [0m:      	       'client': '1.7448e+00',
+[92mINFO [0m:      	       'delta': '1.2531e+00',
+[92mINFO [0m:      	       'eval-us': '0.0000e+00',
+[92mINFO [0m:      	       'loss': '9.9469e-02',
+[92mINFO [0m:      	       'ms': '7.5967e+00',
+[92mINFO [0m:      	       'raw': '1.2531e+00',
+[92mINFO [0m:      	       'rx': '0.0000e+00',
+[92mINFO [0m:      	       'serial': '0.0000e+00',
+[92mINFO [0m:      	       'tx': '0.0000e+00',
+[92mINFO [0m:      	       'val-acc': '9.5462e-01',
+[92mINFO [0m:      	       'val-loss': '1.4802e-01'}}
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Evaluate Metrics:
+[92mINFO [0m:      	{}
+[92mINFO [0m:      	
+[92mINFO [0m:      	ServerApp-side Evaluate Metrics:
+[92mINFO [0m:      	{ 0: {'accuracy': '5.2925e-02', 'loss': '2.4270e+00'},
+[92mINFO [0m:      	  1: {'accuracy': '6.9081e-01', 'loss': '1.1682e+00'},
+[92mINFO [0m:      	  2: {'accuracy': '7.0474e-01', 'loss': '9.3486e-01'},
+[92mINFO [0m:      	  3: {'accuracy': '8.9415e-01', 'loss': '3.8765e-01'},
+[92mINFO [0m:      	  4: {'accuracy': '9.0808e-01', 'loss': '3.0061e-01'},
+[92mINFO [0m:      	  5: {'accuracy': '9.3036e-01', 'loss': '2.5551e-01'}}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=12208)[0m [93mWARNING [0m:   Manually terminating ClientAppActor

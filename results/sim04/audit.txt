@@ -1,0 +1,9 @@
+﻿[OK] Complete logs
+[OK] F1  participants per round [4, 4, 4, 4, 4]
+[OK] Weight bytes 193600, USB tx/rx 0/0
+[OK] F2  train sizes [122, 359, 362, 309], distinct accuracies [4, 4, 4, 4, 4]
+[OK] F3  max client norm minus server norm [1.515327, 1.214639, 0.912845, 0.757963, 0.716121]
+[OK] F4  global accuracy 5.29% -> 69.08% -> 91.92%
+[OK] Retested 6 saved models on 359 test samples
+Class skew, TV vs pooled train: [0.5745 0.314  0.3162 0.4289] mean 0.4084
+[OK] Virtual only, F5/F6 not applicable
