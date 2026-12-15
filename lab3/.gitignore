@@ -1,0 +1,11 @@
+data/*/data_example.bin
+results/K3/demo/
+results/replay/K4/
+results/*/F/[0-3].log
+results/*/F/link.log
+results/*/F/run.log
+results/*/write.log
+results/replay/*/F/[0-3].log
+results/replay/*/F/link.log
+results/replay/*/F/run.log
+results/replay/*/write.log

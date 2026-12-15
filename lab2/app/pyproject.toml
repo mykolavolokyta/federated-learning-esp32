@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "digit-nodes"
+version = "2.0.0"
+description = "Independent Flower clients"
+license = "MIT"
+dependencies = ["flwr==1.22.0","numpy==2.2.6","pyserial==3.5"]
+[tool.setuptools]
+py-modules = ["client_app","server_app"]
+[tool.flwr.app]
+publisher = "lab2"
+[tool.flwr.app.components]
+serverapp = "server_app:app"
+clientapp = "client_app:app"
+[tool.flwr.app.config]
+num-server-rounds = 10
+min-nodes = 4
+local-epochs = 3
+lr = 0.3
+batch-size = 16
+seed = 1
+output = "demo"
+pause-after = 0
+[tool.flwr.federations]
+default = "lab2"
+[tool.flwr.federations.lab2]
+address = "127.0.0.1:8000"
+insecure = true

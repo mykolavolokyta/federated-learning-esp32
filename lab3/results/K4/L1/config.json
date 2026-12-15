@@ -1,0 +1,20 @@
+{
+  "config": "K4",
+  "mode": "L1",
+  "backend": "sim",
+  "initial_crc": "f8692cac",
+  "test_sha256": "b1aa81e202c49cc3952996ec9a26a62dcedf7c3347fc7ed65bd2a9351ebac232",
+  "counts": [
+    308,
+    357,
+    190,
+    297
+  ],
+  "train": 357,
+  "seed": 1,
+  "lr": 0.3,
+  "batch": 16,
+  "epochs": 30,
+  "epochs_per_step": 3,
+  "fit_seed": 1
+}
